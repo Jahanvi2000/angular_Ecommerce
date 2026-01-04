@@ -1,1 +1,24 @@
-<p>customer works!</p>
+<h2>Jobs List</h2>
+
+<table>
+  <thead>
+  <tr>
+    <th>Name</th>
+     <th>Email</th>
+      <th>City</th> <th>Addree</th>
+       <th>Number</th>
+  </tr>
+  </thead>
+  <tbody >
+    <tr  *ngFor="let job of jobs()">
+    <td>{{job.name}}</td>
+     <td>{{job.email}}</td>
+     <td>{{job.city}}</td>
+      <td>{{job.address}}</td>
+      <td>{{job.number}}</td>
+    </tr>
+  </tbody>
+  
+
+</table>
+
