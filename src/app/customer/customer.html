@@ -1,24 +1,164 @@
-<h2>Jobs List</h2>
 
-<table>
+<div class="mb-3 d-flex justify-content-between">
+  <!-- Create Button -->
+  <button
+    class="btn btn-primary"
+    *ngIf="!isCreateMode"
+    (click)="openCreate()">
+    + Create Customer
+  </button>
+
+  <!-- Back to List Button -->
+  <button
+    class="btn btn-secondary"
+    *ngIf="isCreateMode"
+    (click)="backToList()">
+    ← Back to List
+  </button>
+</div>
+    <div *ngIf="isCreateMode">
+      
+  <h2>{{ isEditMode ? 'Edit Customer' : 'Create Customer' }}</h2>
+
+  <form [formGroup]="jobData" (ngSubmit)="onsubmit()">
+<div class="card-body">
+  <div class="row col-6">
+    <input type="text"
+    placeholder="enter the name"
+    class="form-control"
+    formControlName="Name">
+    
+<div class="text-danger"
+     *ngIf="jobData.get('Name')?.touched
+         && jobData.get('Name')?.invalid">
+
+  <small *ngIf="jobData.get('Name')?.errors?.['required']">
+    Name is required
+  </small>
+
+  <small *ngIf="jobData.get('Name')?.errors?.['minlength']">
+    Minimum 3 characters required
+  </small>
+</div>
+  </div>
+   <div class="row col-6">
+    <input type="email"
+    placeholder="enter the Email"
+    class="form-control"
+    formControlName="Email">
+    <div class="text-danger"
+     *ngIf="jobData.get('Email')?.touched
+         && jobData.get('Email')?.invalid">
+
+  <small *ngIf="jobData.get('Email')?.errors?.['required']">
+    Email is required
+  </small>
+
+  <small *ngIf="jobData.get('Email')?.errors?.['email']">
+    Enter a valid email
+  </small>
+</div>
+  </div>
+   <div class="row col-6">
+    <input type="text"
+    placeholder="enter the City"
+    class="form-control"
+    max="10"
+    min="3"
+    formControlName="City">
+  </div>
+   <div class="row col-6 required">
+    <input type="text"
+    placeholder="enter the Address"
+    class="form-control"
+    formControlName="Address">
+       
+<div class="text-danger"
+     *ngIf="jobData.get('Address')?.touched
+         && jobData.get('Address')?.invalid">
+
+  <small *ngIf="jobData.get('Address')?.errors?.['required']">
+    Address is required
+  </small>
+
+  
+</div>
+  </div>
+  <div class="row col-6 ">
+    <input type="text"
+    placeholder="enter the Number"
+    class="form-control"
+    formControlName="Number">
+       
+<div class="text-danger"
+     *ngIf="jobData.get('Number')?.touched
+         && jobData.get('Number')?.invalid">
+
+ <small *ngIf="jobData.get('Number')?.errors?.['pattern']">
+  Enter a valid 10-digit number
+</small>
+ 
+</div>
+  </div>
+
+  <div class="row">
+    <div class="col-6">
+       <button
+        type="button"
+        class="fw-bold btn btn-light"
+        (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+      <div class="col-6">
+     
+      <button class="fw-bold btn-primary"type="Submit"  >Submit</button>
+    </div>
+  </div>
+</div>
+
+
+</form>
+</div>
+<div *ngIf="!isCreateMode">
+<h2>Jobs List</h2>
+<table class="table table-bordered">
   <thead>
-  <tr>
-    <th>Name</th>
-     <th>Email</th>
-      <th>City</th> <th>Addree</th>
-       <th>Number</th>
-  </tr>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>City</th>
+      <th>Address</th>
+      <th>Number</th>
+      <th>Actions</th>
+    </tr>
   </thead>
-  <tbody >
-    <tr  *ngFor="let job of jobs()">
-    <td>{{job.name}}</td>
-     <td>{{job.email}}</td>
-     <td>{{job.city}}</td>
-      <td>{{job.address}}</td>
-      <td>{{job.number}}</td>
+
+  <tbody>
+    <tr *ngFor="let job of jobs()">
+      <td>{{ job.name }}</td>
+      <td>{{ job.email }}</td>
+      <td>{{ job.city }}</td>
+      <td>{{ job.address }}</td>
+      <td>{{ job.number }}</td>
+       <!-- ✅ EDIT & DELETE BUTTONS (CORRECT PLACE) -->
+        <td>
+          <button
+            class="btn btn-sm btn-warning me-2"
+            (click)="editCustomer(job)">
+            Edit
+          </button>
+
+          <button
+            class="btn btn-sm btn-danger"
+            (click)="deleteCustomer(job.id)">
+            Delete
+          </button>
+        </td>
+
     </tr>
   </tbody>
-  
-
 </table>
 
+
+</div>
